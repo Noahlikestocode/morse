@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Morse Code Key</title>
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    margin-top:100px;
+    background:#111;
+    color:white;
+}
+
+#key{
+    width:200px;
+    height:200px;
+    font-size:24px;
+    border:none;
+    border-radius:20px;
+    background:#4CAF50;
+    color:white;
+}
+
+#output{
+    margin-top:40px;
+    font-size:30px;
+    letter-spacing:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Morse Code Key</h1>
+<p>Hold button = sound. Short = dot, Long = dash.</p>
+
+<button id="key">PRESS</button>
+
+<div id="output"></div>
+
+<script>
+
+let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let oscillator;
+let startTime;
+
+const key = document.getElementById("key");
+const output = document.getElementById("output");
+
+function startTone(){
+    oscillator = audioCtx.createOscillator();
+    oscillator.frequency.value = 600;
+    oscillator.connect(audioCtx.destination);
+    oscillator.start();
+
+    startTime = Date.now();
+}
+
+function stopTone(){
+    oscillator.stop();
+
+    let duration = Date.now() - startTime;
+
+    if(duration < 200){
+        output.innerHTML += ".";
+    }else{
+        output.innerHTML += "-";
+    }
+}
+
+key.addEventListener("mousedown", startTone);
+key.addEventListener("mouseup", stopTone);
+
+key.addEventListener("touchstart", (e)=>{
+    e.preventDefault();
+    startTone();
+});
+
+key.addEventListener("touchend", stopTone);
+
+</script>
+
+</body>
+</html>
